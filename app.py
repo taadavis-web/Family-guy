@@ -12,7 +12,12 @@ def home ():
 
 
 
-@app.route ("/character")
+@app.route ("/character",methods=['GET','POST'])
 def character ():
-    return render_template ("character.html")
+    charactername=''
+    characterrating=''
+    if request.method=='POST':
+        charactername=request.form.get('name')
+        characterrating=request.form.get('rating')
+    return render_template ("character.html", charactername=charactername,characterrating=characterrating)
 
