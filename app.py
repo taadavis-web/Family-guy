@@ -9,3 +9,10 @@ app.secret_key = 'top-secret'
 @app.route ("/")
 def home ():
     return render_template ("index.html")
+
+
+
+@app.route ("/character")
+def character ():
+    return render_template ("character.html")
+
